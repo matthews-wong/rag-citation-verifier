@@ -1,0 +1,16 @@
+{
+  "chunks": {
+    "rb:1": "Run systemctl restart api, then check the logs for startup errors.",
+    "rb:2": "The queue is drained every night at 02:00 by the janitor job.",
+    "rb:3": "Rotate the database password with vault write, never by editing the config file."
+  },
+  "cases": [
+    {"answer": "Restart with \"systemctl restart api\" and read the logs [rb:1].", "expect": []},
+    {"answer": "The janitor job drains the queue at night [rb:2].", "expect": []},
+    {"answer": "Rotate the password using \"vault write\" [rb:3].", "expect": []},
+    {"answer": "Restart with \"kubectl rollout restart\" [rb:1].", "expect": ["quote_not_found"]},
+    {"answer": "The queue is drained every hour [rb:7].", "expect": ["unknown_citation"]},
+    {"answer": "The janitor job drains the queue at night.", "expect": ["uncited_claim"]},
+    {"answer": "Edit \"the config file\" by hand [rb:3]. Logs are kept for ninety days.", "expect": ["uncited_claim"]}
+  ]
+}
